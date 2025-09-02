@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulir Toko Handphone</title>
+</head>
+<body>
+  <h1 style="text-transform: uppercase; text-align:center;">
+    Formulir Toko Handphone
+  </h1>
+
+  <form id="FormSaya" style="text-align: center;">
+    <label>Nama Pembeli:</label>
+    <input type="text" id="namaPembeli" required><br><br>
+
+    <label>No. Telepon:</label>
+    <input type="text" id="telepon" required><br><br>
+
+    <label>Alamat:</label>
+    <input type="text" id="alamat" required><br><br>
+
+    <label>Merk Handphone:</label>
+    <select id="merk" required>
+      <option disabled selected>Pilih kategori</option>
+      <option>SAMSUNG</option>
+      <option>OPPO</option>
+      <option>XIOMI</option>
+      <option>REDMI</option>
+      <option>REALME</option>
+      <option>INFINIX</option>
+      <option>IPHONE</option>
+      <option>VIVO</option>
+      <option>ADVAN</option>
+      <option>NOKIA</option>
+    </select><br><br>
+
+    <label>Tipe Handphone:</label>
+    <input type="text" id="tipe" required><br><br>
+
+    <label>Warna Handphone:</label>
+    <input type="text" id="warna" required><br><br>
+
+    <label>Jumlah:</label>
+    <input type="number" id="jumlah" required><br><br>
+
+    <button type="submit">Kirim</button>
+  </form>
+
+  <div id="gatau" style="display:none; margin-top: 20px; text-align: center;"></div>
+
+  <script>
+    const form = document.getElementById("FormSaya");
+    const hasil = document.getElementById("gatau");
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const namaPembeli = document.getElementById("namaPembeli").value;
+      const telepon = document.getElementById("telepon").value;
+      const alamat = document.getElementById("alamat").value;
+      const merk = document.getElementById("merk").value;
+      const tipe = document.getElementById("tipe").value;
+      const warna = document.getElementById("warna").value;
+      const jumlah = document.getElementById("jumlah").value;
+
+      hasil.style.display = "block";
+      hasil.innerHTML = `
+        <h2>DATA PRIBADI</h2>
+        <p><b>Nama Pembeli:</b> ${namaPembeli}</p>
+        <p><b>No. Telepon:</b>${telepon}</p>
+        <p><b>Alamat:</b>${alamat}</p>
+        <p><b>Merk Handphone:</b>${merk}</p>
+        <p><b>Tipe Handphone:</b>${tipe}</p>
+        <p><b>Warna Handphone:</b>${warna}</p>
+        <p><b>Jumlah:</b> ${jumlah}</p>
+      `;
+    });
+  </script>
+</body>
+</html>
